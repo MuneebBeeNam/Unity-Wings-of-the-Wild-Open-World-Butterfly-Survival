@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:w="Wild">
+  <ui:Style src="Wild.uss" />
+  <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+    <ui:VisualElement name="flash" class="fill" picking-mode="Ignore" />
+    <ui:VisualElement name="hud" class="fill view" picking-mode="Ignore">
+      <ui:VisualElement name="pops" class="fill" picking-mode="Ignore" />
+      <ui:VisualElement name="marker" class="marker" picking-mode="Ignore"><ui:VisualElement name="marker-icon" class="marker__icon" picking-mode="Ignore" /><ui:Label name="marker-text" class="marker__text" picking-mode="Ignore" /></ui:VisualElement>
+      <ui:VisualElement class="card status" picking-mode="Ignore">
+        <ui:VisualElement class="row between"><ui:Label text="LIVES" class="cap" /><ui:VisualElement class="row"><ui:VisualElement name="life1" class="life"><ui:VisualElement class="life__l" /><ui:VisualElement class="life__r" /></ui:VisualElement><ui:VisualElement name="life2" class="life"><ui:VisualElement class="life__l" /><ui:VisualElement class="life__r" /></ui:VisualElement></ui:VisualElement></ui:VisualElement>
+        <ui:VisualElement class="row between gap"><ui:Label text="NECTAR" class="cap" /><ui:Label name="fuel-text" class="fuel-text" /></ui:VisualElement>
+        <ui:VisualElement class="fuel"><ui:VisualElement name="fuel-fill" class="fuel__fill" /></ui:VisualElement>
+        <ui:Label name="dash" class="dash" />
+      </ui:VisualElement>
+      <ui:VisualElement class="centre" picking-mode="Ignore">
+        <ui:VisualElement class="objective" picking-mode="Ignore"><ui:Label name="objective" class="objective__t" /><ui:VisualElement class="row"><ui:VisualElement name="petal0" class="petal" /><ui:VisualElement name="petal1" class="petal" /><ui:VisualElement name="petal2" class="petal" /><ui:VisualElement name="petal3" class="petal" /><ui:VisualElement name="petal4" class="petal" /></ui:VisualElement><ui:Label name="objective-sub" class="objective__s" /></ui:VisualElement>
+        <ui:VisualElement name="threat" class="threat" picking-mode="Ignore"><ui:Label name="threat-text" /></ui:VisualElement>
+        <ui:VisualElement name="boss" class="boss" picking-mode="Ignore"><ui:Label text="GRAVEMAW, THE WITHERING KING" class="boss__name" /><ui:VisualElement class="row boss__row"><ui:VisualElement name="heart0" class="heart" /><ui:VisualElement name="heart1" class="heart" /><ui:VisualElement name="heart2" class="heart" /><ui:VisualElement name="heart3" class="heart" /><ui:VisualElement name="heart4" class="heart" /></ui:VisualElement><ui:Label name="boss-hint" class="boss__hint" /></ui:VisualElement>
+        <ui:Label name="warn" class="warn" />
+      </ui:VisualElement>
+      <ui:VisualElement class="card stats" picking-mode="Ignore">
+        <ui:VisualElement class="row end"><ui:Label name="combo" class="combo" /><ui:Label name="score" class="score" /></ui:VisualElement>
+        <ui:VisualElement class="row end gap"><ui:VisualElement class="stat"><ui:Label text="FRUIT" class="cap" /><ui:Label name="fruits" class="num" /></ui:VisualElement><ui:VisualElement class="stat"><ui:Label text="WISPS" class="cap" /><ui:Label name="wisps" class="num" /></ui:VisualElement><ui:VisualElement class="stat"><ui:Label text="TIME" class="cap" /><ui:Label name="time" class="num" /></ui:VisualElement></ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="tools" picking-mode="Ignore"><ui:Button name="map-btn" text="Map [M]" class="chip" focusable="false" /><ui:Button name="pause-btn" text="Pause [P]" class="chip" focusable="false" /></ui:VisualElement>
+      <ui:VisualElement class="hints" picking-mode="Ignore"><ui:Label text="WASD fly  ·  Mouse look  ·  Space climb  ·  Shift dive  ·  F or right-click dash" class="hint" /></ui:VisualElement>
+      <ui:VisualElement class="radar-wrap" picking-mode="Ignore"><ui:Label name="biome" class="biome" /><ui:Label name="clock" class="clock" /><ui:VisualElement class="radar-ring"><w:Radar name="radar" class="radar" /></ui:VisualElement></ui:VisualElement>
+      <ui:Label name="toast" class="toast" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="banner" class="banner" picking-mode="Ignore"><ui:Label name="banner-title" class="banner__t" /><ui:Label name="banner-sub" class="banner__s" /></ui:VisualElement>
+    <ui:VisualElement name="title" class="fill view title" picking-mode="Ignore">
+      <ui:VisualElement class="title__panel">
+        <ui:Label text="OPEN WORLD SURVIVAL" class="cap cap--gold" /><ui:Label text="Wings of the Wild" class="logo" />
+        <ui:Label text="Five Ancient Blooms sleep across the island. Drink nectar, outfly the hunters and wake them all. Then face Gravemaw, the Withering King, who already walks the island." class="lead" />
+        <ui:Label text="CHOOSE YOUR WINGS" class="cap" /><ui:VisualElement name="wings" class="wings" />
+        <ui:Button name="play" text="Take flight" class="btn btn--main" /><ui:VisualElement class="row"><ui:Button name="new" text="New journey" class="btn" /><ui:Button name="quit" text="Quit" class="btn" /></ui:VisualElement>
+        <ui:Label name="best" class="best" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="pause" class="fill view modal"><ui:VisualElement class="sheet"><ui:Label text="Resting wings" class="h1" />
+      <ui:Slider name="music" label="Music" low-value="0" high-value="1" class="sl" /><ui:Slider name="sfx" label="Sounds" low-value="0" high-value="1" class="sl" /><ui:Slider name="sens" label="Look speed" low-value="0.3" high-value="2.5" class="sl" />
+      <ui:Button name="resume" text="Resume flight" class="btn btn--main" /><ui:Button name="restart" text="Restart from last bloom" class="btn" /><ui:Button name="menu" text="Main menu" class="btn" /></ui:VisualElement></ui:VisualElement>
+    <ui:VisualElement name="map" class="fill view modal"><ui:VisualElement class="mapsheet"><w:Radar name="bigmap" class="bigmap" /><ui:VisualElement class="legend"><ui:Label text="The Island" class="h1" />
+      <ui:VisualElement class="row leg"><ui:VisualElement class="dot d-meadow" /><ui:Label text="Crystal Meadow, centre" /></ui:VisualElement><ui:VisualElement class="row leg"><ui:VisualElement class="dot d-blossom" /><ui:Label text="Blossom Vale, east" /></ui:VisualElement><ui:VisualElement class="row leg"><ui:VisualElement class="dot d-frost" /><ui:Label text="Frostpeak, north" /></ui:VisualElement><ui:VisualElement class="row leg"><ui:VisualElement class="dot d-ember" /><ui:Label text="Ember Woods, west" /></ui:VisualElement><ui:VisualElement class="row leg"><ui:VisualElement class="dot d-marsh" /><ui:Label text="Mistmarsh, south" /></ui:VisualElement><ui:VisualElement class="row leg"><ui:VisualElement class="dot d-boss" /><ui:Label text="Gravemaw, always moving" /></ui:VisualElement>
+      <ui:Label text="Pink dots are nectar blossoms, where you can hover and drink. Pale dots are thermals that lift you high. Follow wind rings for speed." class="note" /><ui:Button name="map-close" text="Back to flight" class="btn btn--main" /></ui:VisualElement></ui:VisualElement></ui:VisualElement>
+    <ui:VisualElement name="ended" class="fill view modal"><ui:VisualElement class="sheet"><ui:Label text="Flight ended" class="h1" /><ui:Label name="cause" class="cause" /><ui:VisualElement class="row even"><ui:VisualElement class="stat"><ui:Label text="SCORE" class="cap" /><ui:Label name="end-score" class="big" /></ui:VisualElement><ui:VisualElement class="stat"><ui:Label text="FRUIT" class="cap" /><ui:Label name="end-fruits" class="big" /></ui:VisualElement><ui:VisualElement class="stat"><ui:Label text="TIME" class="cap" /><ui:Label name="end-time" class="big" /></ui:VisualElement></ui:VisualElement><ui:Label name="end-best" class="best" /><ui:Button name="again" text="Fly again" class="btn btn--main" /><ui:Button name="menu2" text="Main menu" class="btn" /></ui:VisualElement></ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
